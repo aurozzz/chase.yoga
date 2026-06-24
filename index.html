@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chase Flow Yoga | Premium Online Yoga & Meditation Studio</title>
+    <style>
+        :root {
+            --brand-primary: #5A7670;
+            --brand-dark: #2C3E3A;
+            --brand-accent: #E2B28A;
+            --bg-canvas: #FAF9F6;
+            --bg-card: #FFFFFF;
+            --text-main: #33413E;
+            --text-muted: #6B7C77;
+            --border-soft: #E5EAE8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            line-height: 1.6;
+        }
+
+        /* Navigation Banner */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-soft);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--brand-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .btn-trial {
+            background-color: var(--brand-primary);
+            color: #ffffff !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .btn-trial:hover {
+            background-color: var(--brand-dark);
+        }
+
+        /* Hero Portal */
+        .hero-section {
+            background: linear-gradient(rgba(44, 62, 58, 0.4), rgba(44, 62, 58, 0.2)), url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            padding: 120px 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-content h1 {
+            font-size: 36px;
+            color: var(--brand-dark);
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* About & Mission Section */
+        .about-section {
+            max-width: 1200px;
+            margin: 80px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            color: var(--brand-dark);
+            margin-bottom: 15px;
+        }
+
+        .about-text .mission-statement {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--brand-primary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+            border-left: 4px solid var(--brand-accent);
+            padding-left: 15px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .about-card h3 {
+            font-size: 18px;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Content Catalog Module */
+        .catalog-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            border-color: var(--brand-primary);
+        }
+
+        /* Dynamic Class Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .thumb-wrapper {
+            position: relative;
+            height: 180px;
+            background-color: #ddd;
+        }
+
+        .thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--brand-accent);
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .card-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Paywall Architecture Pricing Panel */
+        .pricing-section {
+            background-color: var(--brand-dark);
+            padding: 8px 20px 80px 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .pricing-section h2 {
+            color: #ffffff;
+            font-size: 32px;
+            margin: 60px 0 10px 0;
+        }
+
+        .pricing-section .sub-title {
+            color: #A3B5B1;
+            margin-bottom: 40px;
+        }
+
+        .pricing-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .price-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .price-card * {
+            color: var(--text-main);
+        }
+
+        .price-card.popular {
+            border: 3px solid var(--brand-accent);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-accent);
+            color: var(--brand-dark);
+            padding: 4px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 12px;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 10px;
+        }
+
+        .price-amt {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--brand-dark);
+            margin-bottom: 20px;
+        }
+
+        .price-amt span {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-soft);
+            color: #555;
+        }
+
+        .btn-action {
+            display: block;
+            background-color: var(--brand-primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--brand-dark);
+            color: #fff;
+        }
+
+        /* FAQ Container Accordion */
+        .faq-section {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--brand-dark);
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 18px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--brand-primary);
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out;
+            background-color: #FAFBFB;
+        }
+
+        .faq-answer p {
+            padding: 0 20px 20px 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-soft);
+            padding: 60px 20px;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--brand-dark);
+        }
+
+        .contact-container p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        /* Direct Info Styling Links */
+        .direct-info-box {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--brand-primary);
+            background: var(--bg-canvas);
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: 1px solid var(--border-soft);
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .info-link:hover {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: 6px;
+            background-color: var(--bg-canvas);
+            font-size: 15px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--brand-primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--brand-dark);
+        }
+
+        /* Legal Documents / Footer Modals */
+        footer {
+            background-color: var(--brand-dark);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #3d524e;
+        }
+
+        footer p, footer a {
+            color: #A3B5B1;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-accent);
+            text-decoration: underline;
+        }
+
+        /* Simulation Video Player Overlay */
+        .player-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .player-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #000;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-icon {
+            font-size: 50px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Legal Popup Windows */
+        .legal-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .legal-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .legal-box {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 70vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .legal-box h3 {
+            margin-bottom: 15px;
+            color: var(--brand-dark);
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links a:not(.btn-trial) {
+                display: none;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Chase Flow Yoga</a>
+            <nav class="nav-links">
+                <a href="#about">About Us</a>
+                <a href="#catalog">Classes</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+                <a href="#pricing" class="btn-trial">Free Trial</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Your Premium Online Yoga Sanctuary</h1>
+            <p>Stream over 500+ masterclasses designed by world-renowned instructors. Practice anytime, anywhere, at your unique experience level.</p>
+            <a href="#pricing" class="btn-action" style="display:inline-block; padding: 12px 35px; border-radius: 25px;">Unlock Full Membership</a>
+        </div>
+    </section>
+
+    <!-- About Us & Mission Section -->
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>About Chase Flow Yoga</h2>
+                <div class="mission-statement">
+                    Our Mission: To make world-class yoga training, mindful movement, and deep breathwork accessible to every body, everywhere—igniting inner strength and sustainable peace.
+                </div>
+                <p>Welcome to your home for daily transformation. Chase Flow Yoga was conceptualized as a welcoming alternative to standard fitness environments. We bridge ancient yogic wisdom with flexible digital infrastructure so your personal practice adapts flawlessly to modern life.</p>
+                <p>Whether your goal is physical exploration, mobility rejuvenation, or mental stabilization, our ever-evolving video archive serves as an inclusive framework for self-discovery.</p>
+            </div>
+            <div class="about-features">
+                <div class="about-card">
+                    <h3>Empowered Freedom</h3>
+                    <p>Build your schedule with curated sequence matrices varying dynamically from 15 to 60 minutes long.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Vetted Guidance</h3>
+                    <p>Every dynamic flow and subtle meditation is guided cleanly by accredited expert global practitioners.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Holistic Longevity</h3>
+                    <p>Balance intense modern performance demands with grounded restore sequences for physical preservation.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Fluid Support</h3>
+                    <p>Access immediate live multi-channel messaging solutions whenever account configuration questions manifest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <main class="catalog-container" id="catalog">
+        <div class="section-header">
+            <h2>Explore Online Classes</h2>
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterCategory('all', this)">All Practices</button>
+                <button class="tab-btn" onclick="filterCategory('vinyasa', this)">Vinyasa</button>
+                <button class="tab-btn" onclick="filterCategory('yin', this)">Yin & Restorative</button>
+                <button class="tab-btn" onclick="filterCategory('meditation', this)">Meditation</button>
+            </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid">
+            <div class="video-card" data-category="vinyasa" onclick="launchVideoPlayer('Morning Energy Activation Flow')">
+                <div class="thumb-wrapper">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=400&q=80" class="thumb-img" alt="Yoga">
+                    <span class="video-duration">30 Min</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tag">Vinyasa • Level 1-2</div>
+                    <div class="card-title">Morning Energy Activation Flow</div>
+                    <div class="card-meta">With Clara Roberts-Oss</div>
+                </div>
+            </div>
+
+            <div class="video-card" data-category="yin" onclick="launchVideoPlayer('Deep Release Wall Yin Matrix')">
+                <div class="thumb-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&q=80" class="thumb-img" alt="Yoga">
+                    <span class="video-duration">45 Min</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tag">Yin Yoga • All Levels</div>
+                    <div class="card-title">Deep Release Wall Yin Matrix</div>
+                    <div class="card-meta">With Master David Kim</div>
+                </div>
+            </div>
+
+            <div class="video-card" data-category="meditation" onclick="launchVideoPlayer('Neuro-Calming Breath Reset')">
+                <div class="thumb-wrapper">
+                    <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=400&q=80" class="thumb-img" alt="Yoga">
+                    <span class="video-duration">15 Min</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tag">Meditation • Beginner</div>
+                    <div class="card-title">Neuro-Calming Breath Reset</div>
+                    <div class="card-meta">With Elena Brower</div>
+                </div>
+            </div>
+
+            <div class="video-card" data-category="vinyasa" onclick="launchVideoPlayer('Core Balance and Inversion Preparation')">
+                <div class="thumb-wrapper">
+                    <img src="https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?auto=format&fit=crop&w=400&q=80" class="thumb-img" alt="Yoga">
+                    <span class="video-duration">60 Min</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-tag">Power Vinyasa • Advanced</div>
+                    <div class="card-title">Core Balance and Inversion Prep</div>
+                    <div class="card-meta">With Patrick Beach</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pricing Pass Panel -->
+    <section class="pricing-section" id="pricing">
+        <h2>Simple, Transparent Access Plans</h2>
+        <p class="sub-title">All memberships include an initial 7-day complementary cancellation window.</p>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <div class="plan-name">Monthly Pass</div>
+                <div class="price-amt">$18<span> / month</span></div>
+                <ul class="features-list">
+                    <li>✓ Unlimited HD Streaming Access</li>
+                    <li>✓ Filter by intensity, teacher, & length</li>
+                    <li>✓ Access via Phone, Tablet, & Laptop</li>
+                    <li>✕ Offline local video downloads</li>
+                </ul>
+                <a href="#" class="btn-action">Start 7-Day Free Trial</a>
+            </div>
+
+            <div class="price-card popular">
+                <div class="badge">BEST SAVINGS</div>
+                <div class="plan-name">Annual Sanctuary</div>
+                <div class="price-amt">$120<span> / year</span></div>
+                <ul class="features-list">
+                    <li>✓ Everything included in Monthly Pass</li>
+                    <li>✓ Saves 45% compared to monthly rate</li>
+                    <li>✓ Premium Masterclass Challenges</li>
+                    <li>✓ Offline local video storage access</li>
+                </ul>
+                <a href="#" class="btn-action" style="background-color: var(--brand-dark);">Subscribe Annually</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <button class="faq-question">How does the 7-day free trial work?</button>
+            <div class="faq-answer">
+                <p>You get complete, unrestricted access to our entire video catalog for 7 days. If you cancel before the trial ends, you won't be charged a single penny.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Can I stream classes on my TV?</button>
+            <div class="faq-answer">
+                <p>Yes! Our video player perfectly supports webcasting via Google Chromecast, Apple AirPlay, and smart device screen mirroring solutions.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">Are there classes suitable for absolute beginners?</button>
+            <div class="faq-answer">
+                <p>Absolutely. We offer an extensive collection of introductory courses focusing on alignment, breathing techniques, and fundamental movements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <h2>Contact Our Support Team</h2>
+            <p>Have questions about your billing setup or class routines? Reach out directly using our contact methods below or send us an inquiry form.</p>
+            
+            <!-- Direct Info Links -->
+            <div class="direct-info-box">
+                <a href="tel:+19725594519" class="info-link">📞 Call: +1 (972) 559-4519</a>
+                <a href="mailto:paul12ka42@gmail.com" class="info-link">✉️ Email: paul12ka42@gmail.com</a>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" required placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" required placeholder="jane@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea class="form-control" rows="5" required placeholder="How can we help you?"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer System -->
+    <footer>
+        <div class="footer-links">
+            <a href="#" onclick="event.preventDefault(); openLegal('terms')">Terms & Conditions</a>
+            <a href="#" onclick="event.preventDefault(); openLegal('privacy')">Privacy Policy</a>
+        </div>
+        <p>&copy; 2026 Chase Flow Yoga. All rights reserved.</p>
+    </footer>
+
+    <!-- Video Player Simulation Modal -->
+    <div class="player-modal" id="playerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closePlayer()">×</button>
+            <div class="video-placeholder">
+                <span class="play-icon">▶</span>
+                <p id="modalVideoTitle" style="color: #fff; font-size: 18px; font-weight: 500;"></p>
+                <p style="color: #666; font-size: 13px; margin-top: 5px;">[Adaptive HLS Streaming Engine Pipeline Online]</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Documents Modals -->
+    <div class="legal-modal" id="termsModal">
+        <div class="legal-box">
+            <button class="close-modal" onclick="closeLegal()" style="color:#000;">×</button>
+            <h3>Terms & Conditions</h3>
+            <p style="font-size:14px; margin-bottom:10px;">Welcome to Chase Flow Yoga. By accessing our video streaming membership services, you agree to comply with our billing rules and terms of usage. All video content hosted on this application remains protected by copyright law.</p>
+            <p style="font-size:14px;">Subscriptions auto-renew every month unless cancelled via your personal profile dashboard settings at least 24 hours prior to the next billing matrix cycle date.</p>
+        </div>
+    </div>
+
+    <div class="legal-modal" id="privacyModal">
+        <div class="legal-box">
+            <button class="close-modal" onclick="closeLegal()" style="color:#000;">×</button>
+            <h3>Privacy Policy</h3>
+            <p style="font-size:14px; margin-bottom:10px;">We take data privacy metrics seriously. Chase Flow Yoga uses cookies to secure session profiles, maintain watch histories, and run payment portals safely via Stripe integration frameworks.</p>
+            <p style="font-size:14px;">We never trade, sell, or distribute user identification matrices or email contact channels to third-party advertising companies.</p>
+        </div>
+    </div>
+
+    <!-- UI Scripts -->
+    <script>
+        function filterCategory(category, button) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            document.querySelectorAll('.video-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function launchVideoPlayer(title) {
+            document.getElementById('modalVideoTitle').innerText = title;
+            document.getElementById('playerModal').classList.add('active');
+        }
+
+        function closePlayer() {
+            document.getElementById('playerModal').classList.remove('active');
+        }
+
+        /* FAQ Dropdown Controller Engine */
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const answer = button.nextElementSibling;
+                
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = null;
+                    item.classList.remove('active');
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        /* Legal Overlays */
+        function openLegal(type) {
+            if(type === 'terms') document.getElementById('termsModal').classList.add('active');
+            if(type === 'privacy') document.getElementById('privacyModal').classList.add('active');
+        }
+        function closeLegal() {
+            document.getElementById('termsModal').classList.remove('active');
+            document.getElementById('privacyModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
